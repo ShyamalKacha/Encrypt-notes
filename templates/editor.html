@@ -6,8 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Secure Editor</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.8/purify.min.js"></script>
 </head>
 
 <body>
@@ -21,37 +19,37 @@
             </div>
             <div class="editor-actions">
                 <button id="save-btn" class="btn btn-primary">
-                    <i class="fas fa-save"></i> <span class="btn-text">Save</span>
+                    💾 <span class="btn-text">Save</span>
                 </button>
                 <button id="delete-btn" class="btn btn-danger">
-                    <i class="fas fa-trash"></i>
+                    🗑️
                 </button>
                 <button id="back-btn" class="btn btn-outline">
-                    <i class="fas fa-times"></i> <span class="btn-text">Close</span>
+                    ❌ <span class="btn-text">Close</span>
                 </button>
             </div>
         </header>
 
-        <div class="calendar-date-bar" id="calendar-date-bar" style="display: none;">
-            <button id="prev-date" class="date-nav-btn"><i class="fas fa-chevron-left"></i></button>
+        <div class="calendar-date-bar hidden" id="calendar-date-bar">
+            <button id="prev-date" class="date-nav-btn">◀️</button>
             <div class="date-display-wrapper">
                 <span id="date-display">January 18, 2026</span>
             </div>
-            <button id="next-date" class="date-nav-btn"><i class="fas fa-chevron-right"></i></button>
+            <button id="next-date" class="date-nav-btn">▶️</button>
             <button id="calendar-picker-btn" class="date-nav-btn" title="Select Date">
-                <i class="fas fa-calendar-alt"></i>
+                📅
             </button>
             <input type="date" id="date-picker" class="date-picker-input">
         </div>
 
         <div class="editor-main">
             <div class="editor-toolbar">
-                <button class="editor-btn" data-cmd="bold" title="Bold"><i class="fas fa-bold"></i></button>
-                <button class="editor-btn" data-cmd="italic" title="Italic"><i class="fas fa-italic"></i></button>
-                <button class="editor-btn" data-cmd="underline" title="Underline"><i class="fas fa-underline"></i></button>
+                <button class="editor-btn" data-cmd="bold" title="Bold"><b>B</b></button>
+                <button class="editor-btn" data-cmd="italic" title="Italic"><i>I</i></button>
+                <button class="editor-btn" data-cmd="underline" title="Underline"><u>U</u></button>
                 <span class="toolbar-divider"></span>
-                <button class="editor-btn" data-cmd="insertUnorderedList" title="Bullet List"><i class="fas fa-list-ul"></i></button>
-                <button class="editor-btn" data-cmd="insertOrderedList" title="Numbered List"><i class="fas fa-list-ol"></i></button>
+                <button class="editor-btn" data-cmd="insertUnorderedList" title="Bullet List">•</button>
+                <button class="editor-btn" data-cmd="insertOrderedList" title="Numbered List">1.</button>
             </div>
             <div id="secure-editor" class="write-area" contenteditable="true" spellcheck="true">
             </div>
@@ -59,7 +57,19 @@
     </div>
 
     <input type="hidden" name="csrf_token" value="{{ page_csrf_token }}">
-    <input type="date" id="date-picker" style="display: none;">
+
+    <!-- Unlock Note Modal -->
+    <div id="unlock-modal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">Unlock Note</h2>
+            <div class="form-group">
+                <label class="form-label">Enter Key</label>
+                <input type="password" id="unlock-pass" class="form-input" required>
+            </div>
+            <div id="unlock-error" class="error-msg"></div>
+            <button id="unlock-btn" class="btn btn-primary">Decrypt & Open</button>
+        </div>
+    </div>
 
     <div id="toast-container" class="toast-container"></div>
     <div id="loader-overlay" class="loader-overlay">
@@ -67,7 +77,8 @@
         <div class="loader-text">Loading...</div>
     </div>
 
-    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.7/purify.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" nonce="{{ nonce() }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}" nonce="{{ nonce() }}"></script>
 </body>
 
 </html>
